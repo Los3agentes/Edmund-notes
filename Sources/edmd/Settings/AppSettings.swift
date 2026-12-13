@@ -783,7 +783,7 @@ enum AppSettings {
     /// Keep the caret's line vertically centered while typing — the editor's
     /// long-standing behavior, so it defaults on.
     static var typewriterMode: Bool {
-        boolDefaultTrue(Key.typewriterMode)
+        UserDefaults.standard.bool(forKey: Key.typewriterMode)
     }
 
     /// Dim everything but the lines the selection touches — default off.

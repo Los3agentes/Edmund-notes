@@ -37,10 +37,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     static let typewriterModeKey = "EditorTypewriterMode"
 
-    /// Whether typewriter scrolling is enabled. Defaults to on (the historical
-    /// behavior) when nothing has been saved yet.
+    /// Centering reserves half a viewport above line one. Keep it opt-in.
     static func typewriterModeEnabled(_ defaults: UserDefaults = .standard) -> Bool {
-        defaults.object(forKey: typewriterModeKey) as? Bool ?? true
+        defaults.object(forKey: typewriterModeKey) as? Bool ?? false
     }
 
     /// The menu bar is built here, not in `applicationDidFinishLaunching`:
