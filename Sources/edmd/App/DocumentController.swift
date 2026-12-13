@@ -20,7 +20,10 @@ class DocumentController: NSDocumentController {
     }
 
     override func documentClass(forType typeName: String) -> AnyClass? {
-        typeName == FolderDocument.typeName ? FolderDocument.self : Document.self
+        if typeName == FolderDocument.typeName {
+            return AppSettings.foldersEnabled ? FolderDocument.self : nil
+        }
+        return Document.self
     }
 
     override func typeForContents(of url: URL) throws -> String {
