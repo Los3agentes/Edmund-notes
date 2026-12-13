@@ -1,4 +1,4 @@
-name: Notes editor comparison
+name: Notes editor comparison (Debug)
 on:
   workflow_dispatch:
   push:
@@ -26,7 +26,14 @@ jobs:
           MD_PERF_REPS: '3'
         run: |
           git rev-parse HEAD
-          bash scripts/bench.sh af21db1
+          # Keep compiler diagnostics and use the same test configuration as CI.
+          git worktree add --detach "$RUNNER_TEMP/upstream" af21db1
+          mkdir -p build/bench
+          for revision in head base; do
+            dir="$GITHUB_WORKSPACE"
+            if [ "$revision" = base ]; then dir="$RUNNER_TEMP/upstream"; fi
+            (cd "$dir" && MD_PERF=1 MD_PERF_OUT="$GITHUB_WORKSPACE/build/bench/$revision.tsv" swift test --filter PerfHarnessTests)
+          done
           test -s build/bench/base.tsv
           test -s build/bench/head.tsv
       - uses: actions/upload-artifact@v4
