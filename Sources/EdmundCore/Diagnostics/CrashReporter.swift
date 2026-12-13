@@ -70,7 +70,7 @@ public struct CrashReport: Equatable, Sendable {
             "<!-- What were you doing just before Edmund quit? -->",
             "",
             "**Crash**",
-            "- Edmund \(appVersion) (\(appBuild))",
+            "- Edmund Notes \(appVersion) (\(appBuild))",
             "- \(osVersion), \(architecture)",
             "- \(exception)",
         ]
@@ -84,7 +84,7 @@ public struct CrashReport: Equatable, Sendable {
     }
 
     /// New-issue URL on `repo` with title, body and the bug label prefilled.
-    public func issueURL(repo: String = "I7T5/Edmund") -> URL? {
+    public func issueURL(repo: String = "Los3agentes/Edmund-notes") -> URL? {
         var c = URLComponents(string: "https://github.com/\(repo)/issues/new")
         c?.queryItems = [URLQueryItem(name: "labels", value: "bug"),
                          URLQueryItem(name: "title", value: issueTitle),

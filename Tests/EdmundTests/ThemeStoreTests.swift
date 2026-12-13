@@ -30,8 +30,8 @@ struct ThemeStoreTests {
         let store = ThemeStore.shared
         let generals = Set(store.generalThemes().map(\.name))
         let syntaxes = Set(store.syntaxThemes().map(\.name))
-        #expect(generals.isSuperset(of: ["classic-light", "classic-dark"]))
-        #expect(syntaxes.isSuperset(of: ["tomorrow", "one-dark"]))
+        #expect(generals.isSuperset(of: ["classic-light", "classic-dark", "glass-chroma"]))
+        #expect(syntaxes.isSuperset(of: ["tomorrow", "one-dark", "chroma-code"]))
     }
 
     @Test("Themes label with their appearance suffix only when it is needed")

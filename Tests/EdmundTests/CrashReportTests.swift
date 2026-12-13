@@ -63,7 +63,7 @@ struct CrashReportTests {
         #expect(q["labels"] == "bug")
         #expect(q["title"] == "Crash: EXC_BAD_ACCESS / SIGSEGV in 0.7.1")
         #expect(q["body"]?.contains("0  edmd +0x1a2b (E-UUID)") == true)
-        #expect(q["body"]?.contains("Edmund 0.7.1 (16)") == true)
+        #expect(q["body"]?.contains("Edmund Notes 0.7.1 (16)") == true)
     }
 
     @Test("The body keeps a bounded number of frames so the URL stays short")
