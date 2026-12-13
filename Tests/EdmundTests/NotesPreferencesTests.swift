@@ -1,5 +1,6 @@
 import Testing
-import Foundation
+import AppKit
+import EdmundCore
 @testable import edmd
 
 @MainActor
@@ -22,5 +23,33 @@ struct NotesPreferencesTests {
         }
         defaults.set("unknown", forKey: AppSettings.Key.lastMode)
         #expect(Mode.resolve(in: defaults) == .reading)
+    }
+
+    @Test func defaultFileOpenAndImmediateEdit() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".md")
+        let original = Data("# Notes\r\n\r\nA **test** ☕\r\n".utf8)
+        try original.write(to: url)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let type = "net.daringfireball.markdown"
+        let document = try Document(contentsOf: url, ofType: type)
+        document.makeWindowControllers()
+        defer { document.close() }
+        #expect(document.editor.viewMode == .reading)
+        let old = UserDefaults.standard.object(forKey: AppSettings.Key.lastMode)
+        defer { UserDefaults.standard.set(old, forKey: AppSettings.Key.lastMode) }
+        document.toggleViewMode(nil)
+        #expect(document.editor.viewMode != .reading)
+        #expect(abs(document.editor.textContainerOrigin.y - EditorTextView.contentBaseVerticalInset) < 1)
+        #expect(try document.data(ofType: type) == original)
+        #expect(try Data(contentsOf: url) == original)
+        #expect(!document.isDocumentEdited)
+    }
+
+    @Test func disabledFolderGate() {
+        let controller = DocumentController()
+        #expect(controller.documentClass(forType: FolderDocument.typeName) == nil)
+        #expect(throws: CocoaError.self) {
+            try controller.typeForContents(of: FileManager.default.temporaryDirectory)
+        }
     }
 }
