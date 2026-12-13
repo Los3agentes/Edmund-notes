@@ -310,8 +310,8 @@ enum AppSettings {
     }
 
     /// Read mode: render runs of blank lines as proportional vertical space
-    /// (preserving the author's spacing). Defaults on. The toggle UI lives in a
-    /// future Reading-settings tab; the value is already honored here.
+    /// (preserving the author's spacing). Defaults on. The toggle UI lives in the
+    /// Reading settings tab; the value is already honored here.
     static var renderBlankLinesAsBreaks: Bool {
         get {
             guard UserDefaults.standard.object(forKey: Key.renderBlankLinesAsBreaks) != nil else {
@@ -802,7 +802,7 @@ enum AppSettings {
 
     /// Show source line numbers — default off.
     /// Keep the caret's line vertically centered while typing — the editor's
-    /// long-standing behavior, so it defaults on.
+    /// optional centering behavior.
     static var typewriterMode: Bool {
         UserDefaults.standard.bool(forKey: Key.typewriterMode)
     }

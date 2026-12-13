@@ -426,6 +426,7 @@ class Document: NSDocument, HeadingNavigable {
         guard let window = editor?.window else { return }
         let palette = window.effectiveAppearance.notesTheme
         window.backgroundColor = palette.windowFill.flatMap { NSColor(hex: $0) } ?? .windowBackgroundColor
+        folder?.windowController?.fileBrowser.outlineView.refreshSurface()
         formatBar?.refreshColors()
         findController?.barView.refreshColors()
         #if compiler(>=6.2)

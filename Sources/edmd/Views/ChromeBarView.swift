@@ -82,8 +82,10 @@ class ChromeBarView: NSVisualEffectView {
 
     func refreshColors() {
         effectiveAppearance.performAsCurrentDrawingAppearance {
-            let fill = effectiveAppearance.notesTheme.barFill.flatMap { NSColor(hex: $0) }
-            layer?.backgroundColor = (fill ?? .textBackgroundColor).cgColor
+            let theme = effectiveAppearance.notesTheme
+            let fill = theme.barFill.flatMap { NSColor(hex: $0) } ?? .textBackgroundColor
+            let glass = theme.glass == true && !NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+            layer?.backgroundColor = fill.withAlphaComponent(glass ? 0.94 : 1).cgColor
             bottomBorder.layer?.backgroundColor = NSColor.separatorColor.cgColor
         }
     }

@@ -42,9 +42,7 @@ final class FileBrowserViewController: NSViewController, NSOutlineViewDataSource
 
     override func loadView() {
         outlineView.style = .sourceList
-        if let hex = outlineView.effectiveAppearance.notesTheme.sidebarFill, let fill = NSColor(hex: hex) {
-            outlineView.backgroundColor = fill
-        }
+        outlineView.refreshSurface()
         // The system's sidebar row size (System Settings ▸ Appearance ▸
         // Sidebar icon size), as CotEditor leaves it, rather than a fixed one.
         outlineView.rowSizeStyle = .default
@@ -703,6 +701,15 @@ final class FileBrowserViewController: NSViewController, NSOutlineViewDataSource
 /// The sidebar's list, with Finder's keys: Return renames the selected row,
 /// Command-Delete moves it to the Trash.
 final class FileOutlineView: NSOutlineView {
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        refreshSurface()
+    }
+
+    func refreshSurface() {
+        backgroundColor = effectiveAppearance.notesTheme.sidebarFill.flatMap { NSColor(hex: $0) } ?? .clear
+    }
+
     var onRename: (() -> Void)?
     var onTrash: (() -> Void)?
 

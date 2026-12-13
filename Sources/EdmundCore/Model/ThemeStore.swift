@@ -291,6 +291,8 @@ public final class ThemeStore {
                                  highlight: theme.highlight,
                                  background: theme.background, selection: theme.selection,
                                  cursor: theme.cursor,
+                                 windowFill: theme.windowFill, barFill: theme.barFill,
+                                 sidebarFill: theme.sidebarFill, glass: theme.glass,
                                  syntaxTheme: theme.syntaxTheme)
             try save(theme)
             return copy

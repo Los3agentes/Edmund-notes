@@ -282,6 +282,23 @@ struct GeneralThemeDetail: View {
                 }
             }
 
+            HStack(alignment: .wellCenter, spacing: Self.cellGap) {
+                ColorCell(label: "Window", hex: color(\.windowFill),
+                          systemFallback: .windowBackgroundColor, appearance: theme.appearance,
+                          isEditable: isEditable)
+                ColorCell(label: "Bars", hex: color(\.barFill),
+                          systemFallback: .textBackgroundColor, appearance: theme.appearance,
+                          isEditable: isEditable)
+                ColorCell(label: "Sidebar", hex: color(\.sidebarFill),
+                          systemFallback: .controlBackgroundColor, appearance: theme.appearance,
+                          isEditable: isEditable)
+                Toggle("Translucent bars", isOn: Binding(get: { theme.glass == true }, set: { value in
+                    var edited = theme
+                    edited.glass = value
+                    onChange(edited)
+                })).disabled(!isEditable)
+            }
+
             // A rule, now that this is more than a row. Everything above edits
             // THIS theme's own colors; below it, the theme hands code off to a
             // different theme and shows what that one looks like — a real

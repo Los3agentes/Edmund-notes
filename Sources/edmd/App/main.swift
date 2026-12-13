@@ -51,6 +51,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     /// ahead of File and Heading ahead of Thematic Break, and retunes the
     /// format bar's pulldown instead of the menu.
     func applicationWillFinishLaunching(_ notification: Notification) {
+        // Finder and restoration can construct windows before didFinishLaunching.
+        AppSettings.applyAppearance()
+        AppSettings.applyCodeSyntax()
+        AppSettings.applyThemes()
         setupMenuBar()
     }
 
@@ -58,9 +62,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         AppSettings.applyLogging()
         AppSettings.applyAutosaving()
         Log.info("Edmund launched", category: .app)
-        AppSettings.applyAppearance()
-        AppSettings.applyCodeSyntax()
-        AppSettings.applyThemes()
         AppSettings.applyExtensionStates()
 
         // Right-click ▸ Services entries (see Info.plist NSServices). Held
