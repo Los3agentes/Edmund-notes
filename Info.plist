@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>Edmund</string>
+    <string>Edmund Notes</string>
     <key>CFBundleDisplayName</key>
-    <string>Edmund</string>
+    <string>Edmund Notes</string>
     <key>CFBundleIdentifier</key>
-    <string>com.i7t5.edmund</string>
+    <string>io.github.los3agentes.edmundnotes</string>
     <key>CFBundleExecutable</key>
     <string>edmd</string>
     <key>CFBundleIconFile</key>
@@ -15,7 +15,7 @@
     <key>CFBundleHelpBookFolder</key>
     <string>Edmund.help</string>
     <key>CFBundleHelpBookName</key>
-    <string>com.i7t5.edmund.help</string>
+    <string>io.github.los3agentes.edmundnotes.help</string>
     <key>NSAccentColorName</key>
     <string>AccentColor</string>
     <key>CFBundlePackageType</key>
@@ -23,7 +23,7 @@
     <key>CFBundleVersion</key>
     <string>24</string>
     <key>CFBundleShortVersionString</key>
-    <string>0.9.0</string>
+    <string>0.1.0</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSApplicationCategoryType</key>
@@ -34,17 +34,6 @@
     <false/>
     <key>NSSupportsSuddenTermination</key>
     <false/>
-    <key>SUFeedURL</key>
-    <string>https://raw.githubusercontent.com/I7T5/Edmund/main/appcast.xml</string>
-    <key>SUPublicEDKey</key>
-    <string>0XdLbbuOm0NonqWeDJkQuFF0CGnhKmpAfq+RNKVwEDs=</string>
-    <key>SUEnableAutomaticChecks</key>
-    <true/>
-    <!-- Sparkle's installer runs through its XPC launcher service; required
-         once the app is sandboxed (Resources/Edmund.entitlements), harmless
-         on the unsandboxed ad-hoc variant. -->
-    <key>SUEnableInstallerLauncherService</key>
-    <true/>
     <key>CFBundleDocumentTypes</key>
     <array>
         <dict>
@@ -53,7 +42,7 @@
             <key>CFBundleTypeRole</key>
             <string>Editor</string>
             <key>LSHandlerRank</key>
-            <string>Default</string>
+            <string>Alternate</string>
             <key>LSItemContentTypes</key>
             <array>
                 <string>net.daringfireball.markdown</string>
@@ -105,7 +94,7 @@
             <key>NSMenuItem</key>
             <dict>
                 <key>default</key>
-                <string>Open in Edmund</string>
+                <string>Open in Edmund Notes</string>
             </dict>
             <key>NSMessage</key>
             <string>openInEdmund</string>
@@ -124,7 +113,7 @@
             <key>NSMenuItem</key>
             <dict>
                 <key>default</key>
-                <string>New Edmund Document with Selection</string>
+                <string>New Edmund Notes Document with Selection</string>
             </dict>
             <key>NSMessage</key>
             <string>newDocumentWithSelection</string>

@@ -2,12 +2,6 @@
 import PackageDescription
 import Foundation
 
-// The Mac App Store variant must not link Sparkle (App Review rejects a
-// second updater). build-app.sh --variant mas sets EDMUND_MAS=1; the package
-// dependency stays declared either way so Package.resolved never churns —
-// only the edmd target stops linking the product, and the updater code in
-// main.swift compiles out via `#if canImport(Sparkle)`.
-let linksSparkle = ProcessInfo.processInfo.environment["EDMUND_MAS"] == nil
 
 let package = Package(
     name: "Edmund",
@@ -19,7 +13,6 @@ let package = Package(
         // rejects files at the .app root). Return to upstream once it carries
         // the change.
         .package(url: "https://github.com/I7T5/SwiftMath.git", revision: "b44a787e94cf4ada5caf1a38626ccbc7f20b46d0"),
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
     ],
     targets: [
         .target(
@@ -35,8 +28,7 @@ let package = Package(
         // peeks inside the bundle or runs `swift run edmd`.
         .executableTarget(
             name: "edmd",
-            dependencies: ["EdmundCore"]
-                + (linksSparkle ? [.product(name: "Sparkle", package: "Sparkle")] : [])),
+            dependencies: ["EdmundCore"]),
         // The Quick Look preview extension. Built as an executable target but
         // packaged as an `.appex` by build-app.sh; its entry point is
         // Foundation's NSExtensionMain, redirected via the linker `-e` flag

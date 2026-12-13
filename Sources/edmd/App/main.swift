@@ -4,7 +4,7 @@ import EdmundCore
 import Sparkle
 #endif
 
-// Entry point for the app the user knows as "Edmund" (CFBundleName). The
+// Entry point for the app the user knows as "Edmund Notes" (CFBundleName). The
 // executable target — and so this binary at Edmund.app/Contents/MacOS/edmd — is
 // named `edmd`, an expansion of "Editor for Markdown". The backronym is the
 // app's original working name; it survives only here and in Package.swift, never
@@ -138,13 +138,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         Self.shouldHandleReopen(hasVisibleWindows: flag)
     }
 
-    /// "Edmund quit unexpectedly" → a prefilled GitHub issue, with the full
+    /// "Edmund Notes quit unexpectedly" → a prefilled GitHub issue, with the full
     /// payload on the clipboard for the user to paste (or not). Nothing is
     /// sent by Edmund itself.
     static func offerCrashReport(_ report: CrashReport) {
         guard AppSettings.offerCrashReports, let url = report.issueURL() else { return }
         let alert = NSAlert()
-        alert.messageText = "Edmund quit unexpectedly."
+        alert.messageText = "Edmund Notes quit unexpectedly."
         alert.informativeText = "Report it on GitHub to help fix it. The crash details, with no documents or file names, will be copied to your clipboard."
         alert.addButton(withTitle: "Report on GitHub…")
         alert.addButton(withTitle: "Ignore")
@@ -310,7 +310,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         // App menu (required for Cmd+Q)
         let appMenuItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "About Edmund",
+        appMenu.addItem(withTitle: "About Edmund Notes",
                         action: #selector(AppDelegate.showAbout(_:)),
                         keyEquivalent: "")
         appMenu.addItem(NSMenuItem.separator())
@@ -337,7 +337,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
         appMenu.addItem(NSMenuItem.separator())
 
-        appMenu.addItem(withTitle: "Hide Edmund",
+        appMenu.addItem(withTitle: "Hide Edmund Notes",
                         action: #selector(NSApplication.hide(_:)),
                         keyEquivalent: "h")
         let hideOthers = appMenu.addItem(withTitle: "Hide Others",
@@ -350,7 +350,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
         appMenu.addItem(NSMenuItem.separator())
 
-        appMenu.addItem(withTitle: "Quit Edmund",
+        appMenu.addItem(withTitle: "Quit Edmund Notes",
                         action: #selector(NSApplication.terminate(_:)),
                         keyEquivalent: "q")
         appMenuItem.submenu = appMenu

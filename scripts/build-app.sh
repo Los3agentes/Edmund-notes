@@ -1,31 +1,19 @@
 #!/bin/bash
-# Build Edmund.app — a standalone macOS application bundle.
-# Usage: ./scripts/build-app.sh [--variant sparkle|adhoc|mas]
-#   sparkle (default): App Sandbox on (Resources/Edmund-Sparkle.entitlements),
-#                      signed with the bundle id. What GitHub releases ship.
-#   adhoc:             no entitlements, today's dev build. The sandbox blocks
-#                      posting CGEvents, which the ReproScript live-repro driver
-#                      needs, so local debugging stays on this variant.
-#   mas:               Mac App Store: no Sparkle linked or embedded, no SU*
-#                      Info.plist keys, Resources/Edmund.entitlements. Still
-#                      ad-hoc signed here — App Store Connect signing
-#                      (3rd Party Mac Developer certs + provisioning profile)
-#                      is a separate, certificate-holding step.
-# Output: build/Edmund.app (ready to drag into /Applications)
+# Build a standalone, ad-hoc signed Edmund Notes.app without Sparkle.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VARIANT="sparkle"
+VARIANT="adhoc"
 while [ $# -gt 0 ]; do
     case "$1" in
         --variant) VARIANT="$2"; shift 2 ;;
         *) echo "Unknown argument: $1" >&2; exit 2 ;;
     esac
 done
-case "$VARIANT" in sparkle|adhoc|mas) ;; *) echo "Unknown variant: $VARIANT" >&2; exit 2 ;; esac
+case "$VARIANT" in adhoc|mas) ;; *) echo "Unknown variant: $VARIANT" >&2; exit 2 ;; esac
 
-APP_NAME="Edmund"
+APP_NAME="Edmund Notes"
 BUNDLE="build/${APP_NAME}.app"
 # The executable target is "edmd" (see Package.swift); the binary keeps that name
 # inside the bundle even though the app presents as "Edmund".
@@ -34,9 +22,9 @@ EXECUTABLE="edmd"
 echo "Building release binary (${VARIANT})..."
 if [ "$VARIANT" = "mas" ]; then
     # EDMUND_MAS drops the Sparkle product from the edmd target (Package.swift).
-    EDMUND_MAS=1 swift build -c release 2>&1 | tail -3
+    EDMUND_MAS=1 swift build -c release
 else
-    swift build -c release 2>&1 | tail -3
+    swift build -c release
 fi
 
 # SwiftMath ships 12 math fonts (~7 MB per bundle copy) but Edmund only ever
@@ -68,18 +56,11 @@ cp ".build/release/${EXECUTABLE}" "${BUNDLE}/Contents/MacOS/${EXECUTABLE}"
 strip_binary "${BUNDLE}/Contents/MacOS/${EXECUTABLE}"
 cp Info.plist "${BUNDLE}/Contents/"
 if [ "$VARIANT" = "mas" ]; then
-    # No updater on the App Store: Sparkle's keys must not ship there.
-    for key in SUFeedURL SUPublicEDKey SUEnableAutomaticChecks SUEnableInstallerLauncherService; do
-        plutil -remove "$key" "${BUNDLE}/Contents/Info.plist"
-    done
     # Only HTTPS and system crypto: exempt from export documentation, so App
     # Store Connect stops asking at every upload.
     plutil -insert ITSAppUsesNonExemptEncryption -bool NO "${BUNDLE}/Contents/Info.plist"
 fi
 cp Resources/AppIcon.icns "${BUNDLE}/Contents/Resources/AppIcon.icns"
-# First-sandboxed-launch migration of Application Support/Edmund into the
-# container (see the plist). Copied for every variant; inert unsandboxed.
-cp Resources/container-migration.plist "${BUNDLE}/Contents/Resources/"
 
 # Help ▸ Acknowledgments opens this page, the way Safari does its own:
 # contributors, then every third-party license in LICENSES/.
@@ -161,7 +142,7 @@ if [ -x "$AIMP" ] && [ -n "$CONST_LIST" ]; then
         --toolchain-dir "$TOOLCHAIN_DIR" \
         --sdk-root "$(xcrun --show-sdk-path)" \
         --binary-file "${BUNDLE}/Contents/MacOS/${EXECUTABLE}" \
-        --bundle-identifier com.i7t5.edmund \
+        --bundle-identifier io.github.los3agentes.edmundnotes \
         --source-files Sources/edmd/App/Intents.swift \
         --swift-const-vals-list "$CONST_FILELIST" \
         --deployment-target 14.0 \
@@ -174,26 +155,6 @@ else
     echo "    (intents still compile; use the Services menu, or build via an Xcode project)" >&2
 fi
 
-# Embed Sparkle.framework so the installed bundle is self-contained.
-# SwiftPM links Sparkle but doesn't copy the framework (which carries the XPC
-# helpers and Autoupdate.app) into the bundle; without this the updater crashes
-# on the first check because it can't locate its helper processes.
-if [ "$VARIANT" != "mas" ]; then
-echo "Embedding Sparkle.framework..."
-mkdir -p "${BUNDLE}/Contents/Frameworks"
-SPARKLE_FW="$(find .build -type d -name 'Sparkle.framework' | grep -v '\.dSYM' | head -1)"
-if [ -z "$SPARKLE_FW" ]; then
-    echo "Error: Sparkle.framework not found in .build. Run 'swift build -c release' first." >&2
-    exit 1
-fi
-cp -R "$SPARKLE_FW" "${BUNDLE}/Contents/Frameworks/"
-
-# Fix the rpath so the binary resolves @rpath/Sparkle.framework at the bundle-
-# relative path above rather than the build-artifacts path that won't exist once
-# the app is installed.
-install_name_tool -add_rpath "@executable_path/../Frameworks" \
-    "${BUNDLE}/Contents/MacOS/${EXECUTABLE}" 2>/dev/null || true
-fi
 
 # Assemble the Quick Look preview extension as an .appex in Contents/PlugIns.
 # It's an executable target (SwiftPM has no app-extension product); its entry
@@ -256,41 +217,24 @@ for dest in "${BUNDLE}/Contents/Resources" "${APPEX}/Contents/Resources" \
         [ -e "$plist" ] || continue
         /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$plist" >/dev/null 2>&1 && continue
         name="$(basename "$(dirname "$plist")" .bundle | tr '_' '-')"
-        /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string com.i7t5.edmund.${name}" "$plist"
+        /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string io.github.los3agentes.edmundnotes.${name}" "$plist"
     done
 done
 
 # Code sign the bundle as a properly *sealed* bundle — not just the binary.
 #
-# Why this matters: at install time Sparkle re-validates the downloaded update's
-# Apple code signature (SUUpdateValidator). Even with a valid EdDSA signature, if
-# the bundle reports as code-signed but fails SecStaticCodeCheckValidity, Sparkle
-# rejects the update as "improperly signed and could not be validated." Signing
-# only the standalone binary (as we used to) produces a bundle with no
-# _CodeSignature seal, which fails that check — so every Sparkle update was
-# rejected.
-echo "Code signing..."
 # Sign inside-out, then seal the app WITHOUT --deep. --deep on the outer .app
 # would re-sign every nested item with default flags — stripping each appex's
-# sandbox entitlements and resetting its identifier to the app's. Instead we
-# sign each nested item explicitly (Sparkle deep so its own XPC helpers are
-# covered; each appex with its own entitlements) and let the non-deep app sign just
-# seal the container over the already-signed contents.
-[ "$VARIANT" != "mas" ] && codesign --force --deep --sign - "${BUNDLE}/Contents/Frameworks/Sparkle.framework"
+# sandbox entitlements and resetting its identifier to the app's.
 codesign --force --sign - --entitlements Resources/QuickLook.entitlements \
-    --identifier "com.i7t5.edmund.quicklook" "$APPEX"
+    --identifier "io.github.los3agentes.edmundnotes.quicklook" "$APPEX"
 codesign --force --sign - --entitlements Resources/Thumbnail.entitlements \
-    --identifier "com.i7t5.edmund.thumbnail" "$THUMB_APPEX"
+    --identifier "io.github.los3agentes.edmundnotes.thumbnail" "$THUMB_APPEX"
 codesign --force --sign - --entitlements Resources/OpenFolder.entitlements \
-    --identifier "com.i7t5.edmund.openfolder" "$OPEN_APPEX"
-# The sandboxed variants sign with no --identifier override: the signing id
-# names the container (~/Library/Containers/<id>) and keys the automatic
-# preferences migration, so it must equal the Info.plist bundle id. The ad-hoc
-# variant keeps its historical "com.i7t5.edmd" id.
+    --identifier "io.github.los3agentes.edmundnotes.openfolder" "$OPEN_APPEX"
 case "$VARIANT" in
-    sparkle) codesign --force --sign - --entitlements Resources/Edmund-Sparkle.entitlements "$BUNDLE" ;;
     mas)     codesign --force --sign - --entitlements Resources/Edmund.entitlements "$BUNDLE" ;;
-    adhoc)   codesign --force --sign - --identifier "com.i7t5.edmd" "$BUNDLE" ;;
+    adhoc)   codesign --force --sign - "$BUNDLE" ;;
 esac
 
 echo ""

@@ -16,7 +16,7 @@ final class HelpMenu: NSObject {
 
         // Opens Resources/Edmund.help in Help Viewer. Under `swift run`
         // there is no bundle, so AppKit shows "Help isn't available".
-        helpMenu.addItem(withTitle: "Edmund Help",
+        helpMenu.addItem(withTitle: "Edmund Notes Help",
                          action: #selector(NSApplication.showHelp(_:)),
                          keyEquivalent: "?")
         helpMenu.addItem(withTitle: "Keyboard Shortcuts",
@@ -32,10 +32,10 @@ final class HelpMenu: NSObject {
         }
         // ponytail: page not live yet; 404s until edmund.md ships an icon gallery.
         addLink("App Icons", "https://edmund.md/icons", to: helpMenu)
-        addLink("Release Notes", "https://github.com/I7T5/Edmund/releases", to: helpMenu)
+        addLink("Release Notes", "https://github.com/Los3agentes/Edmund-notes/releases", to: helpMenu)
         addLink("Report a Bug\u{2026}",
-                "https://github.com/I7T5/Edmund/issues/new?template=bug_report.md", to: helpMenu)
-        addLink("Star on GitHub", "https://github.com/I7T5/Edmund", to: helpMenu)
+                "https://github.com/Los3agentes/Edmund-notes/issues/new?template=bug_report.md", to: helpMenu)
+        addLink("Star on GitHub", "https://github.com/Los3agentes/Edmund-notes", to: helpMenu)
         addLink("Website", "https://edmund.md", to: helpMenu)
 
         helpMenuItem.submenu = helpMenu

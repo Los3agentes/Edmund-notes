@@ -45,7 +45,7 @@ public struct ExtensionPayload: Sendable {
     /// `~/Library/Application Support/Edmund/<directoryName>/`
     public var installDirectory: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Edmund/\(directoryName)", isDirectory: true)
+            .appendingPathComponent("Edmund Notes/\(directoryName)", isDirectory: true)
     }
 }
 

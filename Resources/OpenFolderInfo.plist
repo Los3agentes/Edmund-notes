@@ -5,9 +5,9 @@
     <key>CFBundleName</key>
     <string>EdmundOpenFolder</string>
     <key>CFBundleDisplayName</key>
-    <string>Open in Edmund</string>
+    <string>Open in Edmund Notes</string>
     <key>CFBundleIdentifier</key>
-    <string>com.i7t5.edmund.openfolder</string>
+    <string>io.github.los3agentes.edmundnotes.openfolder</string>
     <key>CFBundleExecutable</key>
     <string>EdmundOpenFolder</string>
     <key>CFBundlePackageType</key>
@@ -35,7 +35,7 @@
             <key>NSExtensionServiceAllowsTouchBarItem</key>
             <false/>
             <key>NSExtensionServiceFinderPreviewLabel</key>
-            <string>Open in Edmund</string>
+            <string>Open in Edmund Notes</string>
             <key>NSExtensionServiceFinderPreviewIconName</key>
             <string>NSImageNameFollowLinkFreestandingTemplate</string>
             <key>NSExtensionServiceRoleType</key>

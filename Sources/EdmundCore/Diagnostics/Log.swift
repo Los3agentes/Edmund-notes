@@ -24,7 +24,7 @@ public enum Log {
     /// which a sandboxed process can't see.
     public static var defaultDirectory: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Edmund/Logs", isDirectory: true)
+            .appendingPathComponent("Edmund Notes/Logs", isDirectory: true)
     }
 
     public enum Level: Int, Comparable, Sendable {

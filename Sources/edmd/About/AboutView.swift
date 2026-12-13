@@ -14,7 +14,7 @@ struct AboutView: View {
                 .frame(width: 96, height: 96)
                 .padding(.bottom, 4)
 
-            Text("Edmund")
+            Text("Edmund Notes")
                 .font(.title2.weight(.semibold))
 
             Text("Version \(short) (\(build))")
@@ -26,7 +26,7 @@ struct AboutView: View {
                 .foregroundStyle(.secondary)
 
             HStack(spacing: 12) {
-                Link("GitHub", destination: URL(string: "https://github.com/I7T5/Edmund")!)
+                Link("GitHub", destination: URL(string: "https://github.com/Los3agentes/Edmund-notes")!)
                     .focusEffectDisabled()
                 Link("License", destination: URL(string: "https://github.com/I7T5/Edmund/blob/main/LICENSE")!)
                     .focusEffectDisabled()

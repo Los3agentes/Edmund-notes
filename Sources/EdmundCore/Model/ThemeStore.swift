@@ -369,7 +369,7 @@ public final class ThemeStore {
             appropriateFor: nil, create: false))
             ?? FileManager.default.homeDirectoryForCurrentUser
                 .appendingPathComponent("Library/Application Support", isDirectory: true)
-        return base.appendingPathComponent("Edmund/Themes", isDirectory: true)
+        return base.appendingPathComponent("Edmund Notes/Themes", isDirectory: true)
     }()
 
     public static func userDirectory(_ kind: Kind) -> URL {

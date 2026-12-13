@@ -97,7 +97,7 @@ public final class SyntaxDefinitionStore {
             appropriateFor: nil, create: false))
             ?? FileManager.default.homeDirectoryForCurrentUser
                 .appendingPathComponent("Library/Application Support", isDirectory: true)
-        return base.appendingPathComponent("Edmund/Syntaxes", isDirectory: true)
+        return base.appendingPathComponent("Edmund Notes/Syntaxes", isDirectory: true)
     }
 
     private static func loadBundled() -> [(LanguageDefinition, URL)] {

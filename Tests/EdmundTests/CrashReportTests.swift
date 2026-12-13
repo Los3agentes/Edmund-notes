@@ -59,7 +59,7 @@ struct CrashReportTests {
         let url = try #require(r.issueURL())
         let items = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
         let q = Dictionary(uniqueKeysWithValues: items.map { ($0.name, $0.value ?? "") })
-        #expect(url.absoluteString.hasPrefix("https://github.com/I7T5/Edmund/issues/new?"))
+        #expect(url.absoluteString.hasPrefix("https://github.com/Los3agentes/Edmund-notes/issues/new?"))
         #expect(q["labels"] == "bug")
         #expect(q["title"] == "Crash: EXC_BAD_ACCESS / SIGSEGV in 0.7.1")
         #expect(q["body"]?.contains("0  edmd +0x1a2b (E-UUID)") == true)

@@ -10,15 +10,15 @@ struct HelpMenuTests {
     @Test func itemsAreInOrderWithTheirLinks() throws {
         let menu = try #require(HelpMenu.build().submenu)
         let titles = menu.items.map { $0.isSeparatorItem ? "---" : $0.title }
-        #expect(titles == ["Edmund Help", "Keyboard Shortcuts", "---",
+        #expect(titles == ["Edmund Notes Help", "Keyboard Shortcuts", "---",
                            "App Icons", "Release Notes", "Report a Bug\u{2026}",
                            "Star on GitHub", "Website"])
 
         let links = menu.items.compactMap { ($0.representedObject as? URL)?.absoluteString }
         #expect(links == ["https://edmund.md/icons",
-                          "https://github.com/I7T5/Edmund/releases",
-                          "https://github.com/I7T5/Edmund/issues/new?template=bug_report.md",
-                          "https://github.com/I7T5/Edmund",
+                          "https://github.com/Los3agentes/Edmund-notes/releases",
+                          "https://github.com/Los3agentes/Edmund-notes/issues/new?template=bug_report.md",
+                          "https://github.com/Los3agentes/Edmund-notes",
                           "https://edmund.md"])
     }
 
