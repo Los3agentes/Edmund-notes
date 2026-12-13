@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 import EdmundCore
 import os.log
 
-private let qlLog = Logger(subsystem: "com.i7t5.edmund.quicklook", category: "preview")
+private let qlLog = Logger(subsystem: "io.github.los3agentes.edmundnotes.quicklook", category: "preview")
 
 // MARK: - Quick Look preview for Markdown
 //

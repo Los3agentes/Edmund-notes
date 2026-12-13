@@ -163,7 +163,7 @@ private final class LogStore: @unchecked Sendable {
     static let shared = LogStore()
 
     private let lock = NSLock()
-    private let queue = DispatchQueue(label: "com.i7t5.edmund.log")
+    private let queue = DispatchQueue(label: "io.github.los3agentes.edmundnotes.log")
 
     // Lock-guarded configuration.
     private var _enabled = false

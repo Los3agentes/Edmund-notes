@@ -3,7 +3,7 @@ import QuickLookThumbnailing
 import EdmundCore
 import os.log
 
-private let thumbLog = Logger(subsystem: "com.i7t5.edmund.thumbnail", category: "thumbnail")
+private let thumbLog = Logger(subsystem: "io.github.los3agentes.edmundnotes.thumbnail", category: "thumbnail")
 
 // MARK: - Quick Look thumbnail for Markdown
 //

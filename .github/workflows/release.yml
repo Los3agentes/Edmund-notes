@@ -1,4 +1,4 @@
-name: Release
+name: Upstream release (disabled for forks)
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
 
 jobs:
   release:
+    if: github.repository == 'I7T5/Edmund'
     name: Build & publish
     # Same runner and Xcode as ci.yml: a release builds with what CI tested.
     runs-on: macos-15

@@ -5,7 +5,7 @@
     <key>CFBundleName</key>
     <string>EdmundThumbnail</string>
     <key>CFBundleDisplayName</key>
-    <string>Edmund Markdown Thumbnail</string>
+    <string>Edmund Notes Markdown Thumbnail</string>
     <key>CFBundleIdentifier</key>
     <string>io.github.los3agentes.edmundnotes.thumbnail</string>
     <key>CFBundleExecutable</key>

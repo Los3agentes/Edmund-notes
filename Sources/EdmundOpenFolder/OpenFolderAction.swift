@@ -57,7 +57,7 @@ final class OpenFolderAction: NSViewController {
         }
     }
 
-    private nonisolated static let log = Logger(subsystem: "com.i7t5.edmund.openfolder", category: "action")
+    private nonisolated static let log = Logger(subsystem: "io.github.los3agentes.edmundnotes.openfolder", category: "action")
 
     /// An item provider's payload as a file URL: a URL, or its data form.
     private nonisolated static func url(from item: NSSecureCoding?) -> URL? {

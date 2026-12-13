@@ -5,7 +5,7 @@
     <key>CFBundleName</key>
     <string>EdmundQuickLook</string>
     <key>CFBundleDisplayName</key>
-    <string>Edmund Markdown Preview</string>
+    <string>Edmund Notes Markdown Preview</string>
     <key>CFBundleIdentifier</key>
     <string>io.github.los3agentes.edmundnotes.quicklook</string>
     <key>CFBundleExecutable</key>
