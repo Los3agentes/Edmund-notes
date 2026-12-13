@@ -1,4 +1,5 @@
 import AppKit
+import EdmundCore
 
 // MARK: - Shared chrome bar base
 
@@ -79,10 +80,17 @@ class ChromeBarView: NSVisualEffectView {
         refreshColors()
     }
 
-    private func refreshColors() {
+    func refreshColors() {
         effectiveAppearance.performAsCurrentDrawingAppearance {
-            layer?.backgroundColor = NSColor.textBackgroundColor.cgColor
+            let fill = effectiveAppearance.notesTheme.barFill.flatMap { NSColor(hex: $0) }
+            layer?.backgroundColor = (fill ?? .textBackgroundColor).cgColor
             bottomBorder.layer?.backgroundColor = NSColor.separatorColor.cgColor
         }
+    }
+}
+
+extension NSAppearance {
+    var notesTheme: GeneralTheme {
+        ThemeStore.shared.general(dark: bestMatch(from: [.aqua, .darkAqua]) == .darkAqua)
     }
 }

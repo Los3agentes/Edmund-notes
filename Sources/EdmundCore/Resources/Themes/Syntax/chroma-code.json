@@ -1,0 +1,16 @@
+{
+  "name": "chroma-code",
+  "displayName": "CHROMA Code",
+  "appearance": "dark",
+  "background": "#19191C",
+  "plain": "#DFDFE4",
+  "keyword": "#D7C2EF",
+  "command": "#B6CCFA",
+  "type": "#E4D4B7",
+  "attribute": "#ACD7DA",
+  "variable": "#E7BEC3",
+  "value": "#E5C49F",
+  "number": "#E5C49F",
+  "string": "#BDDBBD",
+  "comment": "#9A9AA3"
+}

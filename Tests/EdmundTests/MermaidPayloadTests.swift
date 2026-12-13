@@ -33,7 +33,7 @@ struct MermaidPayloadTests {
         #expect(payload.archiveURL.absoluteString.contains(MermaidRelease.version))
         // A version-stamped install directory means a new pin installs fresh
         // rather than merging into the previous version's files.
-        #expect(payload.installDirectory.path.hasSuffix("Edmund/Diagrams/beautiful-mermaid-\(MermaidRelease.version)"))
+        #expect(payload.installDirectory.path.hasSuffix("Edmund Notes/Diagrams/beautiful-mermaid-\(MermaidRelease.version)"))
     }
 
     @Test("The pinned hash is either absent or a real lowercase SHA-256")

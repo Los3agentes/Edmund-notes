@@ -1,0 +1,18 @@
+{
+  "name": "glass-chroma",
+  "displayName": "Glass CHROMA",
+  "appearance": "dark",
+  "text": "#E8E8EA",
+  "background": "#0B0B0D",
+  "windowFill": "#101012",
+  "barFill": "#18181B",
+  "sidebarFill": "#141416",
+  "glass": true,
+  "invisibles": "#898990",
+  "checkbox": "#CECED4",
+  "link": "#BCCFFF",
+  "highlight": "#443C28",
+  "selection": "#424859",
+  "cursor": "#FFFFFF",
+  "syntaxTheme": "chroma-code"
+}

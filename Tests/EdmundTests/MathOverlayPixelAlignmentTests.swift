@@ -129,7 +129,7 @@ struct MathOverlayPixelAlignmentTests {
     @Test("Real RaTeX equations blit 1:1 once snapped")
     @MainActor func realEquations() throws {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Edmund/Math/ratex-\(RaTeXRelease.version)", isDirectory: true)
+            .appendingPathComponent("Edmund Notes/Math/ratex-\(RaTeXRelease.version)", isDirectory: true)
         guard FileManager.default.fileExists(atPath: dir.appendingPathComponent("ratex_wasm.js").path)
         else { return }
         let host = WasmMathHost()

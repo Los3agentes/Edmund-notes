@@ -422,7 +422,22 @@ class Document: NSDocument, HeadingNavigable {
 
     /// Wires the document to the window it is shown in. Paired with
     /// `detach(from:)` when a folder window switches to another file.
+    func refreshWindowTheme() {
+        guard let window = editor?.window else { return }
+        let palette = window.effectiveAppearance.notesTheme
+        window.backgroundColor = palette.windowFill.flatMap { NSColor(hex: $0) } ?? .windowBackgroundColor
+        formatBar?.refreshColors()
+        findController?.barView.refreshColors()
+        #if compiler(>=6.2)
+        if #available(macOS 26.0, *) {
+            // Keep the mode switch in its own Liquid Glass group.
+            viewModeItem?.sharesBackground = palette.glass != true
+        }
+        #endif
+    }
+
     func attach(to window: NSWindow) {
+        refreshWindowTheme()
         NotificationCenter.default.addObserver(
             self, selector: #selector(windowDidResize(_:)),
             name: NSWindow.didResizeNotification, object: window

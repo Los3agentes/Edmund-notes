@@ -42,6 +42,9 @@ final class FileBrowserViewController: NSViewController, NSOutlineViewDataSource
 
     override func loadView() {
         outlineView.style = .sourceList
+        if let hex = view.effectiveAppearance.notesTheme.sidebarFill, let fill = NSColor(hex: hex) {
+            outlineView.backgroundColor = fill
+        }
         // The system's sidebar row size (System Settings ▸ Appearance ▸
         // Sidebar icon size), as CotEditor leaves it, rather than a fixed one.
         outlineView.rowSizeStyle = .default

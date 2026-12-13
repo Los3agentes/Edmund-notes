@@ -60,6 +60,10 @@ public struct GeneralTheme: Codable, Sendable, Equatable {
     public var background: String?
     public var selection: String?
     public var cursor: String?
+    public var windowFill: String?
+    public var barFill: String?
+    public var sidebarFill: String?
+    public var glass: Bool?
 
     public var syntaxTheme: String?
 

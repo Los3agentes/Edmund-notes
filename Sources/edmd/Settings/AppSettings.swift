@@ -531,7 +531,7 @@ enum AppSettings {
     /// drift.
     enum DefaultTheme {
         static let generalLight = "classic-light"
-        static let generalDark = "classic-dark"
+        static let generalDark = "glass-chroma"
         static let syntaxLight = "tomorrow"
         static let syntaxDark = "one-dark"
         /// The shipped typography, saved as a preset — picking it changes
@@ -647,6 +647,7 @@ enum AppSettings {
             // `applyChromeColors` bakes it into `typingAttributes`.
             editor.resolveTheme()
             editor.applyChromeColors()
+            document.refreshWindowTheme()
             editor.invisibles = invisiblesConfig
             editor.recomposeAllDirty()
             document.refreshReadView(immediately: true)
