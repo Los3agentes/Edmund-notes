@@ -1,3 +1,13 @@
+# Edmund Notes
+
+A native, file-based Markdown editor for macOS 14+. Open an existing file to read it and press ⌘E to edit. Choose the opening mode in General and the dark Glass CHROMA palette in Themes.
+
+[Build and install Notes](BUILD.md) · [Changes](CHANGELOG.md) · [Validation](TEST_REPORT.md)
+
+This development branch is a fork of Edmund by Yina Tang and contributors. The original README below describes upstream Edmund. Its download links and update instructions belong to the original app.
+
+---
+
 # Edmund
 ![macOS Version Compatibility](https://img.shields.io/badge/platform-macOS%2014.0%2B-0064e1?style=flat-square&color=0064e1)
 ![GitHub License](https://img.shields.io/github/license/i7t5/edmund?style=flat-square&color=772678)
