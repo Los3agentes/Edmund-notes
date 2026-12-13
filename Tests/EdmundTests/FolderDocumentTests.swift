@@ -21,6 +21,10 @@ struct FolderDocumentTests {
     }
 
     private func openFolder(_ url: URL) throws -> FolderDocument {
+        let key = AppSettings.Key.foldersEnabled
+        let saved = UserDefaults.standard.object(forKey: key)
+        UserDefaults.standard.set(true, forKey: key)
+        defer { UserDefaults.standard.set(saved, forKey: key) }
         let folder = try FolderDocument(contentsOf: url, ofType: FolderDocument.typeName)
         folder.makeWindowControllers()
         return folder

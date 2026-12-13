@@ -35,6 +35,9 @@ final class FolderDocument: NSDocument {
     private var watcher: FSEventStreamRef?
 
     override nonisolated func read(from url: URL, ofType typeName: String) throws {
+        guard AppSettings.foldersEnabled else {
+            throw CocoaError(.featureUnsupported)
+        }
         guard (try url.resourceValues(forKeys: [.isDirectoryKey])).isDirectory == true else {
             throw CocoaError(.fileReadCorruptFile, userInfo: [NSURLErrorKey: url])
         }
@@ -45,7 +48,7 @@ final class FolderDocument: NSDocument {
     }
 
     override func makeWindowControllers() {
-        guard let fileURL else { return }
+        guard AppSettings.foldersEnabled, let fileURL else { return }
         root = FolderItem(url: fileURL)
         windowController = FolderWindowController(folder: self)
         addWindowController(windowController)

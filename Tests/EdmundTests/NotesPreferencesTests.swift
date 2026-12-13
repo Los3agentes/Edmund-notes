@@ -46,10 +46,16 @@ struct NotesPreferencesTests {
     }
 
     @Test func disabledFolderGate() {
+        let key = AppSettings.Key.foldersEnabled
+        let saved = UserDefaults.standard.object(forKey: key)
+        UserDefaults.standard.removeObject(forKey: key)
+        defer { UserDefaults.standard.set(saved, forKey: key) }
+        #expect(!AppSettings.foldersEnabled)
         let controller = DocumentController()
         #expect(controller.documentClass(forType: FolderDocument.typeName) == nil)
         #expect(throws: CocoaError.self) {
-            try controller.typeForContents(of: FileManager.default.temporaryDirectory)
+            try FolderDocument(contentsOf: FileManager.default.temporaryDirectory,
+                               ofType: FolderDocument.typeName)
         }
     }
 }
