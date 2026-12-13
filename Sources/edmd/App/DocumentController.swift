@@ -24,7 +24,13 @@ class DocumentController: NSDocumentController {
     }
 
     override func typeForContents(of url: URL) throws -> String {
-        Self.contentType(of: url)
+        let type = Self.contentType(of: url)
+        if type == FolderDocument.typeName && !AppSettings.foldersEnabled {
+            throw CocoaError(.featureUnsupported, userInfo: [
+                NSLocalizedDescriptionKey: "Enable the experimental folder sidebar in Settings → Files to open folders."
+            ])
+        }
+        return type
     }
 
     /// Static so `FolderDocument` can type its files without going through
@@ -50,7 +56,7 @@ class DocumentController: NSDocumentController {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = false
         // A folder opens as a folder window (FolderDocument).
-        panel.canChooseDirectories = true
+        panel.canChooseDirectories = AppSettings.foldersEnabled
         panel.canChooseFiles = true
         // Allow all files — our read(from:ofType:) handles UTF-8 decoding.
         panel.allowedContentTypes = []
@@ -112,6 +118,10 @@ class DocumentController: NSDocumentController {
         guard let bookmark = state.decodeObject(of: NSData.self,
                                                 forKey: FolderWindowController.bookmarkKey) as Data? else {
             super.restoreWindow(withIdentifier: identifier, state: state, completionHandler: completionHandler)
+            return
+        }
+        guard AppSettings.foldersEnabled else {
+            completionHandler(nil, CocoaError(.userCancelled))
             return
         }
         var stale = false

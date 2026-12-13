@@ -42,7 +42,7 @@ final class FileBrowserViewController: NSViewController, NSOutlineViewDataSource
 
     override func loadView() {
         outlineView.style = .sourceList
-        if let hex = view.effectiveAppearance.notesTheme.sidebarFill, let fill = NSColor(hex: hex) {
+        if let hex = outlineView.effectiveAppearance.notesTheme.sidebarFill, let fill = NSColor(hex: hex) {
             outlineView.backgroundColor = fill
         }
         // The system's sidebar row size (System Settings ▸ Appearance ▸
@@ -84,7 +84,7 @@ final class FileBrowserViewController: NSViewController, NSOutlineViewDataSource
             self, selector: #selector(listDidScroll(_:)),
             name: NSView.boundsDidChangeNotification, object: scroll.contentView)
 
-        filterField.placeholderString = "Filter"
+        filterField.placeholderString = "Filter top level"
         // The small control font in a regular field, as CotEditor's measures
         // ("Filter" 51 × 17 px at 2x, ours at the 13pt default 59 × 20).
         filterField.font = .systemFont(ofSize: NSFont.systemFontSize(for: .small))
@@ -497,11 +497,12 @@ final class FileBrowserViewController: NSViewController, NSOutlineViewDataSource
     }
 
     private func applyFilter() {
-        filtered = root.filter(filterField.stringValue, showingHidden: showsHidden)
+        let query = filterField.stringValue
+        filtered = query.isEmpty ? nil : Set(root.children(showingHidden: showsHidden)
+            .filter { $0.name.localizedStandardContains(query) }.map(ObjectIdentifier.init))
         rows = [:]
         outlineView.reloadData()
-        // Every match in view, so the filter is a search and not a puzzle.
-        if filtered != nil { outlineView.expandItem(nil, expandChildren: true) }
+
     }
 
     /// Each folder's rows, filtered once: the outline asks for every child
@@ -513,7 +514,7 @@ final class FileBrowserViewController: NSViewController, NSOutlineViewDataSource
         let key = ObjectIdentifier(folder)
         if let cached = rows[key] { return cached }
         let all = folder.children(showingHidden: showsHidden)
-        let shown = filtered.map { filtered in all.filter { filtered.contains(ObjectIdentifier($0)) } } ?? all
+        let shown = folder !== root ? all : filtered.map { filtered in all.filter { filtered.contains(ObjectIdentifier($0)) } } ?? all
         rows[key] = shown
         return shown
     }

@@ -1141,10 +1141,15 @@ class Document: NSDocument, HeadingNavigable {
     /// Read-mode/export render options derived from user settings. Reuses the
     /// editor's own `maxContentWidthPoints` (already the cm setting converted via
     /// the window's screen PPI) so Read mode's column matches Edit mode's.
+    private var readingWidth: Double {
+        let width = UserDefaults.standard.double(forKey: AppSettings.Key.readingWidth)
+        return (360...1400).contains(width) ? width : Double(editor.maxContentWidthPoints)
+    }
+
     private var renderOptions: ReadRenderOptions {
         ReadRenderOptions(preserveBlankLines: AppSettings.renderBlankLinesAsBreaks,
                          allowRemoteImages: !AppSettings.blockExternalImages,
-                         maxContentWidthPoints: Double(editor.maxContentWidthPoints),
+                         maxContentWidthPoints: readingWidth,
                          features: AppSettings.markdownFeatures,
                          strictLineBreaks: AppSettings.strictLineBreaks)
     }

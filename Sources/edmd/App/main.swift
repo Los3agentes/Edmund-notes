@@ -230,7 +230,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = false
         // A folder opens as a folder window (FolderDocument).
-        panel.canChooseDirectories = true
+        panel.canChooseDirectories = AppSettings.foldersEnabled
         panel.canChooseFiles = true
 
         let complete: (NSApplication.ModalResponse) -> Void = { response in

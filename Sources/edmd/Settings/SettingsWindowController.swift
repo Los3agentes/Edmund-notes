@@ -48,11 +48,13 @@ final class SettingsTabViewController: NSTabViewController {
         // Junk, Fonts & Colors, Viewing) both put it. Appearance precedes
         // Themes: it holds the broad choices, Themes is the authoring pane.
         addPane(GeneralSettingsView(), label: "General", symbol: "gearshape")
+        addPane(EditSettingsView(), label: "Editor", symbol: "square.and.pencil")
+        addPane(ReadingSettingsView(), label: "Reading", symbol: "book")
         addPane(AppearanceSettingsView(fonts: fonts), label: "Appearance",
                 symbol: "eyeglasses")
         addPane(ThemesSettingsView(), label: "Themes", symbol: "paintbrush")
-        addPane(EditSettingsView(), label: "Edit", symbol: "square.and.pencil")
         addPane(SyntaxSettingsView(), label: "Syntax", symbol: "chevron.left.forwardslash.chevron.right")
+        addPane(FilesSettingsView(), label: "Files", symbol: "folder")
         addPane(KeyBindingsSettingsView(), label: "Key Bindings", symbol: "keyboard")
         addPane(ExtensionsSettingsView(), label: "Extensions", symbol: "puzzlepiece.extension")
         addPane(AdvancedSettingsView(), label: "Advanced", symbol: "gearshape.2")

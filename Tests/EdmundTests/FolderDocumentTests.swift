@@ -462,7 +462,7 @@ struct FolderDocumentTests {
         #expect(row(browser, clean) == nil)
     }
 
-    @Test("The filter lists matches and the folders above them")
+    @Test("The filter only lists immediate matches")
     func filtering() throws {
         let url = try makeFolder(["a.md": "", "b.md": ""])
         try FileManager.default.createDirectory(at: url.appendingPathComponent("sub"),
@@ -478,6 +478,6 @@ struct FolderDocumentTests {
         let rows = (0..<browser.outlineView.numberOfRows).compactMap {
             (browser.outlineView.item(atRow: $0) as? FolderItem)?.name
         }
-        #expect(rows == ["sub", "apple.md", "a.md"])
+        #expect(rows == ["a.md"])
     }
 }
