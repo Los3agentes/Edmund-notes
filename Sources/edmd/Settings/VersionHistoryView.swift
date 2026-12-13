@@ -81,7 +81,7 @@ struct VersionHistoryView: View {
                 .foregroundStyle(.tint)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Version History").font(.headline)
-                Text("Auto Save keeps past versions of your documents. Review and delete them to reclaim disk space. Only documents Edmund knows about are shown — use Scan Folder to add more.")
+                Text("Auto Save keeps past versions of your documents. Review and delete them to reclaim disk space. Only documents Edmund Notes knows about are shown — use Scan Folder to add more.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

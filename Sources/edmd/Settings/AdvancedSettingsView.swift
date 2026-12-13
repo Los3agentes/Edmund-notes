@@ -78,7 +78,7 @@ struct AdvancedSettingsView: View {
                     }
                     .disabled(!diagnosticLogging)
                     .padding(.leading, 20)
-                    Text("Logs stay on this Mac, in Edmund’s Application Support folder. Attach them to a GitHub issue when reporting a bug.")
+                    Text("Logs stay on this Mac, in the Edmund Notes Application Support folder. Attach them to a GitHub issue when reporting a bug.")
                         .foregroundStyle(.secondary)
                         .controlSize(.small)
                         .fixedSize(horizontal: false, vertical: true)

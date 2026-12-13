@@ -14,8 +14,8 @@ import AppKit
 // intents compile but never appear in Shortcuts.
 
 struct OpenInEdmundIntent: AppIntent {
-    static let title: LocalizedStringResource = "Open in Edmund"
-    static let description = IntentDescription("Opens a Markdown or text file in Edmund.")
+    static let title: LocalizedStringResource = "Open in Edmund Notes"
+    static let description = IntentDescription("Opens a Markdown or text file in Edmund Notes.")
     static let openAppWhenRun = true
 
     @Parameter(title: "File")
@@ -29,7 +29,7 @@ struct OpenInEdmundIntent: AppIntent {
         // URL we're given (there's no more-original handle available here) and
         // note it rather than silently substituting a copy.
         guard let url = file.fileURL else {
-            throw NSError(domain: "com.i7t5.edmund", code: 1, userInfo: [
+            throw NSError(domain: "io.github.los3agentes.edmundnotes", code: 1, userInfo: [
                 NSLocalizedDescriptionKey: "The file has no accessible URL."])
         }
         NSDocumentController.shared.openDocument(withContentsOf: url, display: true) { _, _, _ in }
@@ -39,8 +39,8 @@ struct OpenInEdmundIntent: AppIntent {
 }
 
 struct NewEdmundDocumentIntent: AppIntent {
-    static let title: LocalizedStringResource = "New Edmund Document"
-    static let description = IntentDescription("Opens a new Edmund document containing the given text.")
+    static let title: LocalizedStringResource = "New Edmund Notes Document"
+    static let description = IntentDescription("Opens a new Edmund Notes document containing the given text.")
     static let openAppWhenRun = true
 
     @Parameter(title: "Text", default: "")
@@ -58,7 +58,7 @@ struct EdmundShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: OpenInEdmundIntent(),
                     phrases: ["Open in \(.applicationName)"],
-                    shortTitle: "Open in Edmund",
+                    shortTitle: "Open in Edmund Notes",
                     systemImageName: "doc.text")
         AppShortcut(intent: NewEdmundDocumentIntent(),
                     phrases: ["New \(.applicationName) document"],

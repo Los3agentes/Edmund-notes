@@ -61,7 +61,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppSettings.applyLogging()
         AppSettings.applyAutosaving()
-        Log.info("Edmund launched", category: .app)
+        Log.info("Edmund Notes launched", category: .app)
         AppSettings.applyExtensionStates()
 
         // Right-click ▸ Services entries (see Info.plist NSServices). Held

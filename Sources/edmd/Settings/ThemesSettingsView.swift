@@ -749,7 +749,7 @@ struct ThemesSettingsView: View {
             kind = .syntax
             name = theme.name
         } else {
-            presentError("“\(url.lastPathComponent)” isn’t a theme file Edmund can read.")
+            presentError("“\(url.lastPathComponent)” isn’t a theme file Edmund Notes can read.")
             return
         }
         let destination = ThemeStore.userDirectory(kind).appendingPathComponent("\(name).json")
