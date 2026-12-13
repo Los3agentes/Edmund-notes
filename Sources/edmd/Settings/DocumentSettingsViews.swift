@@ -31,6 +31,8 @@ struct ReadingSettingsView: View {
 
 struct FilesSettingsView: View {
     @AppStorage(AppSettings.Key.foldersEnabled) private var enabled = false
+    @AppStorage(AppSettings.Key.foldersFirst) private var foldersFirst = true
+    @AppStorage(AppSettings.Key.folderShowsHiddenFiles) private var showHidden = false
     @State private var needsClose = false
 
     var body: some View {
@@ -42,7 +44,13 @@ struct FilesSettingsView: View {
                     enabled = value
                 }
             }))
-            Text("Use File → Open to choose a folder. Expand a folder to list its contents. Use the sidebar context menu to show hidden files.")
+            if enabled {
+                Text("Use File → Open to choose a folder. Expand a folder to list its contents.")
+                Toggle("Sort folders before files", isOn: $foldersFirst)
+                    .onChange(of: foldersFirst) { refreshListings() }
+                Toggle("Show hidden files", isOn: $showHidden)
+                    .onChange(of: showHidden) { refreshListings() }
+            }
             Divider()
             Text("Open Markdown files by default").font(.headline)
             Text("In Finder, select a Markdown file and press ⌘I. Under Open with, choose Edmund Notes and click Change All.")
@@ -50,6 +58,13 @@ struct FilesSettingsView: View {
         .frame(width: 500, alignment: .leading).padding(28)
         .alert("Close folder windows before disabling the sidebar.", isPresented: $needsClose) {
             Button("OK", role: .cancel) {}
+        }
+    }
+
+    private func refreshListings() {
+        guard enabled else { return }
+        for case let folder as FolderDocument in NSDocumentController.shared.documents {
+            folder.windowController?.fileBrowser.reload([nil])
         }
     }
 }

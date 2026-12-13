@@ -512,7 +512,13 @@ final class FileBrowserViewController: NSViewController, NSOutlineViewDataSource
         let key = ObjectIdentifier(folder)
         if let cached = rows[key] { return cached }
         let all = folder.children(showingHidden: showsHidden)
-        let shown = folder !== root ? all : filtered.map { filtered in all.filter { filtered.contains(ObjectIdentifier($0)) } } ?? all
+        var shown = all
+        if folder === root, let filtered {
+            shown = all.filter { filtered.contains(ObjectIdentifier($0)) }
+        }
+        if !AppSettings.foldersFirst {
+            shown.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        }
         rows[key] = shown
         return shown
     }
@@ -701,6 +707,11 @@ final class FileBrowserViewController: NSViewController, NSOutlineViewDataSource
 /// The sidebar's list, with Finder's keys: Return renames the selected row,
 /// Command-Delete moves it to the Trash.
 final class FileOutlineView: NSOutlineView {
+    // Option-click must never turn expansion into a recursive walk.
+    override func expandItem(_ item: Any?, expandChildren: Bool) {
+        super.expandItem(item, expandChildren: false)
+    }
+
     override func viewDidChangeEffectiveAppearance() {
         super.viewDidChangeEffectiveAppearance()
         refreshSurface()

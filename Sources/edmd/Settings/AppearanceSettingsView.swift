@@ -7,6 +7,7 @@ import AppKit
 import EdmundCore
 
 struct AppearanceSettingsView: View {
+    @AppStorage(AppSettings.Key.compactToolbar) private var compact = false
     @ObservedObject var fonts: FontSettings
     @AppStorage(AppSettings.Key.appearanceMode) private var appearanceMode = AppSettings.AppearanceMode.matchSystem
     @AppStorage(AppSettings.Key.maxContentWidthCm) private var maxContentWidthCm = AppSettings.defaultMaxContentWidthCm
@@ -86,6 +87,19 @@ struct AppearanceSettingsView: View {
                 .labelsHidden()
                 .onChange(of: appearanceMode) { AppSettings.applyAppearance() }
                 .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            GridRow {
+                Text("Window:")
+                    .frame(width: Self.labelColumnWidth, alignment: .trailing)
+                Toggle("Compact toolbar", isOn: $compact)
+                    .onChange(of: compact) {
+                        for window in NSApplication.shared.windows {
+                            guard let doc = window.windowController?.document,
+                                  doc is Document || doc is FolderDocument else { continue }
+                            window.toolbarStyle = compact ? .unifiedCompact : .unified
+                        }
+                    }
             }
 
             GridRow {

@@ -99,6 +99,8 @@ enum AppSettings {
         static let autoSaveWithVersions = "settings.general.autoSaveWithVersions"
         static let quitWhenAllWindowsClosed = "settings.general.quitWhenAllWindowsClosed"
         // A folder window's sidebar, toggled from its context menu (no pane).
+        static let compactToolbar = "settings.appearance.compactToolbar"
+        static let foldersFirst = "settings.folder.foldersFirst"
         static let foldersEnabled = "settings.folder.enabled"
         static let readingWidth = "settings.reading.width"
         static let folderShowsHiddenFiles = "settings.folder.showsHiddenFiles"
@@ -366,6 +368,9 @@ enum AppSettings {
     }
 
     /// Whether folder windows list dot-files and Finder-hidden files.
+    static var compactToolbar: Bool { UserDefaults.standard.bool(forKey: Key.compactToolbar) }
+    static var foldersFirst: Bool { boolDefaultTrue(Key.foldersFirst) }
+
     static var foldersEnabled: Bool { UserDefaults.standard.bool(forKey: Key.foldersEnabled) }
 
     static var folderShowsHiddenFiles: Bool {

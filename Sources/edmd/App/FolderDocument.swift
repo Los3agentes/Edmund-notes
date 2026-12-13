@@ -351,7 +351,7 @@ final class FolderWindowController: NSWindowController, NSWindowDelegate, NSTool
         super.init(window: window)
 
         window.toolbar = Self.emptyToolbar(delegate: self)
-        window.toolbarStyle = .unified
+        window.toolbarStyle = AppSettings.compactToolbar ? .unifiedCompact : .unified
         // Automatic: a line across the content side only, none over the sidebar.
         window.titlebarSeparatorStyle = .automatic
         window.contentViewController = split

@@ -186,7 +186,7 @@ class Document: NSDocument, HeadingNavigable {
         makeEditor(width: windowWidth, height: windowHeight)
 
         window.toolbar = makeToolbar(identifier: "MainToolbar4")
-        window.toolbarStyle = .unified
+        window.toolbarStyle = AppSettings.compactToolbar ? .unifiedCompact : .unified
         window.titlebarSeparatorStyle = .line
 
         window.contentViewController = makeEditorPane(bounds: window.contentView!.bounds)
