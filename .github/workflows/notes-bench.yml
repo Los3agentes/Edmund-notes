@@ -1,0 +1,35 @@
+name: Notes editor comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [edmund-notes-v0.1]
+    paths: ['.github/workflows/notes-bench.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: edmund-notes-v0.1
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '16.2'
+      - name: Compare mixed Markdown on the same runner
+        env:
+          MD_PERF_CASES: 'mixed/default'
+          MD_PERF_BYTES: '50000,300000'
+          MD_PERF_REPS: '3'
+        run: |
+          git rev-parse HEAD
+          bash scripts/bench.sh af21db1
+          test -s build/bench/base.tsv
+          test -s build/bench/head.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Notes-editor-comparison
+          path: build/bench/*.tsv

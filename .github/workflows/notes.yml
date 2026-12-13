@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [edmund-notes-v0.1]
+    paths-ignore: ['**/*.md']
+concurrency:
+  group: notes-package-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -31,6 +35,22 @@ jobs:
           ln -s /Applications build/stage/Applications
           hdiutil create -srcfolder build/stage -volname "Edmund Notes" -format UDZO Edmund-Notes.dmg
           hdiutil verify Edmund-Notes.dmg
+          mount="$RUNNER_TEMP/notes-volume"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" Edmund-Notes.dmg
+          trap 'hdiutil detach "$mount"' EXIT
+          test "$(readlink "$mount/Applications")" = /Applications
+          installed="$RUNNER_TEMP/Edmund Notes.app"
+          ditto "$mount/Edmund Notes.app" "$installed"
+          codesign --verify --deep --strict "$installed"
+          printf '# Notes\n\nA **sample**.\n' > "$RUNNER_TEMP/original.md"
+          cp "$RUNNER_TEMP/original.md" "$RUNNER_TEMP/sample.md"
+          "$installed/Contents/MacOS/edmd" "$RUNNER_TEMP/sample.md" &
+          pid=$!
+          sleep 6
+          ps -p "$pid" -o pid,pcpu,rss,etime
+          kill "$pid"
+          wait "$pid" || true
+          cmp "$RUNNER_TEMP/original.md" "$RUNNER_TEMP/sample.md"
           shasum -a 256 Edmund-Notes.dmg > Edmund-Notes.dmg.sha256
       - uses: actions/upload-artifact@v4
         with:
