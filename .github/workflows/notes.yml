@@ -1,0 +1,41 @@
+name: Edmund Notes experimental DMG
+on:
+  workflow_dispatch:
+  push:
+    branches: [edmund-notes-v0.1]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'edmund-notes-v0.1' }}
+          persist-credentials: false
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '16.2'
+      - run: swift package resolve
+      - run: bash scripts/build-app.sh --variant adhoc
+      - run: swift test
+      - name: Verify and package
+        run: |
+          set -euo pipefail
+          app="build/Edmund Notes.app"
+          codesign --verify --deep --strict "$app"
+          lipo -verify_arch arm64 "$app/Contents/MacOS/edmd"
+          mkdir build/stage
+          ditto "$app" "build/stage/Edmund Notes.app"
+          ln -s /Applications build/stage/Applications
+          hdiutil create -srcfolder build/stage -volname "Edmund Notes" -format UDZO Edmund-Notes.dmg
+          hdiutil verify Edmund-Notes.dmg
+          shasum -a 256 Edmund-Notes.dmg > Edmund-Notes.dmg.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Edmund-Notes-arm64
+          path: |
+            Edmund-Notes.dmg
+            Edmund-Notes.dmg.sha256
+          if-no-files-found: error
