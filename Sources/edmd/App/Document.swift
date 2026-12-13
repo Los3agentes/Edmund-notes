@@ -460,8 +460,22 @@ class Document: NSDocument, HeadingNavigable {
         refreshFormatBar()
         // Before the source-mode switch below, which reads the editor's text.
         adoptPendingContent()
-        // Honor the persisted source-mode preference for the editing view.
-        if AppSettings.sourceMode { setViewMode(.source) }
+        if !didChooseMode {
+            didChooseMode = true
+            if fileURL == nil {
+                if prefersSource { setViewMode(.source) }
+            } else {
+                switch AppSettings.OpeningMode.resolve() {
+                case .reading, .last: setViewMode(.reading)
+                case .live: prefersSource = false
+                case .source:
+                    prefersSource = true
+                    setViewMode(.source)
+                }
+            }
+        } else if editor.viewMode == .reading, let readView, !readView.isHidden {
+            window.makeFirstResponder(readView)
+        }
         updateStatusBar()
     }
 
@@ -1248,22 +1262,35 @@ class Document: NSDocument, HeadingNavigable {
 
     /// The editing-side view: Source when source mode is on, otherwise Edit.
     /// Read is the other half of the toggle.
+    private var didChooseMode = false
+    private var prefersSource = AppSettings.sourceMode
+
+    private func rememberMode() {
+        let mode: AppSettings.OpeningMode = editor.viewMode == .reading ? .reading
+            : (editor.viewMode == .source ? .source : .live)
+        UserDefaults.standard.set(mode.rawValue, forKey: AppSettings.Key.lastMode)
+    }
+
     private var editingMode: EditorTextView.ViewMode {
-        AppSettings.sourceMode ? .source : .edit
+        prefersSource ? .source : .edit
     }
 
     /// View ▸ Show Source in Editor.
     /// Persists the setting and, if we're in the editing view, swaps it to
     /// the new editing mode right away.
     @objc func toggleSourceMode(_ sender: Any?) {
-        AppSettings.sourceMode.toggle()
+        AppSettings.sourceMode = !prefersSource
         applySourceMode()
     }
 
     /// Swaps the editing view to whatever the source-mode setting now says.
     /// Called after `toggleSourceMode` flips it.
     func applySourceMode() {
-        if editor.viewMode != .reading { setViewMode(editingMode) }
+        prefersSource = AppSettings.sourceMode
+        if editor.viewMode != .reading {
+            setViewMode(editingMode)
+            rememberMode()
+        }
     }
 
     /// The View menu's Show/Hide Toolbar item. Goes through the setting rather
@@ -1398,7 +1425,7 @@ class Document: NSDocument, HeadingNavigable {
     /// Show/Hide Toolbar title in sync with the settings.
     override func validateMenuItem(_ item: NSMenuItem) -> Bool {
         if item.action == #selector(toggleSourceMode(_:)) {
-            item.state = AppSettings.sourceMode ? .on : .off
+            item.state = prefersSource ? .on : .off
         }
         if item.action == #selector(toggleToolbarShown(_:)) {
             item.title = AppSettings.showToolbar ? "Hide Toolbar" : "Show Toolbar"
@@ -1458,6 +1485,7 @@ class Document: NSDocument, HeadingNavigable {
     /// Source ↔ Read; otherwise Edit ↔ Read.
     @objc func toggleViewMode(_ sender: Any?) {
         setViewMode(toggledViewMode)
+        rememberMode()
     }
 
     /// Where `toggleViewMode` would land — also what the button's tooltip names,

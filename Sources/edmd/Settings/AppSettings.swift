@@ -19,6 +19,20 @@ enum AppSettings {
     }
 
 
+    enum OpeningMode: String, CaseIterable {
+        case reading = "Reading View"
+        case live = "Live Preview"
+        case source = "Source Mode"
+        case last = "Last Used Mode"
+
+        static func resolve(in defaults: UserDefaults = .standard) -> Self {
+            let choice = defaults.string(forKey: Key.openingMode).flatMap(Self.init(rawValue:)) ?? .reading
+            guard choice == .last else { return choice }
+            let previous = defaults.string(forKey: Key.lastMode).flatMap(Self.init(rawValue:))
+            return previous == .last ? .reading : previous ?? .reading
+        }
+    }
+
     enum AppearanceMode: String, CaseIterable, Identifiable {
         case matchSystem
         case light
@@ -112,6 +126,8 @@ enum AppSettings {
         static let blockExternalImages = "settings.advanced.blockExternalImages"
         static let logRetention = "settings.general.logRetention"
         static let renderBlankLinesAsBreaks = "settings.reading.renderBlankLinesAsBreaks"
+        static let openingMode = "settings.view.openingMode"
+        static let lastMode = "settings.view.lastMode"
         static let sourceMode = "settings.view.sourceMode"
         static let enabledExtensionIDs = "settings.extensions.enabledIDs"
         static let offerCrashReports = "settings.advanced.offerCrashReports"

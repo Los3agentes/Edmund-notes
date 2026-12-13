@@ -10,11 +10,22 @@ struct GeneralSettingsView: View {
     @AppStorage(AppSettings.Key.reopenWindows) private var reopenWindows = false
     @AppStorage(AppSettings.Key.startupAction) private var startupAction = AppSettings.StartupAction.createNewDocument
     @AppStorage(AppSettings.Key.autoSaveWithVersions) private var autoSave = true
+    @AppStorage(AppSettings.Key.openingMode) private var opening = AppSettings.OpeningMode.reading
     @State private var showingWarnings = false
     @State private var showingVersionHistory = false
 
     var body: some View {
         Grid(alignment: .leadingFirstTextBaseline, verticalSpacing: 18) {
+            GridRow {
+                Text("Open files in:").gridColumnAlignment(.trailing)
+                VStack(alignment: .leading) {
+                    Picker("Opening mode", selection: $opening) {
+                        ForEach(AppSettings.OpeningMode.allCases, id: \.rawValue) { Text($0.rawValue).tag($0) }
+                    }.labelsHidden().fixedSize()
+                    Text("⌘E switches between reading and editing. New notes open for editing.")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+            }
             GridRow {
                 Text("On startup:")
                     .gridColumnAlignment(.trailing)
